@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://lwftlhibosnw"]
+
+[ext_resource type="PackedScene" uid="uid://cx3ufvobgo1wq" path="res://Scenes/test_dummy.tscn" id="1_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://8w8sfu4dmu5t" path="res://Scenes/player.tscn" id="2_8gbba"]
+
+[node name="Main" type="Node2D"]
+
+[node name="TestDummy" parent="." instance=ExtResource("1_bo1nx")]
+position = Vector2(81, -31)
+
+[node name="TestDummy2" parent="." instance=ExtResource("1_bo1nx")]
+position = Vector2(351, 15)
+
+[node name="Player" parent="." instance=ExtResource("2_8gbba")]
+position = Vector2(-66, 50)
+
+[node name="ProjectileHolder" type="Node" parent="." groups=["projectile_holder"]]

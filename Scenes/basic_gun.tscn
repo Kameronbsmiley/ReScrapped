@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://djgn4d0pctvtb"]
+
+[ext_resource type="Script" uid="uid://cyx7pdtpcol7" path="res://Scenes/basic_gun.gd" id="1_asrf3"]
+[ext_resource type="PackedScene" uid="uid://dy7r2y8ljn05y" path="res://Scenes/projectile.tscn" id="2_0nc6o"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_asrf3"]
+radius = 300.0
+
+[node name="BasicGun" type="Node2D"]
+script = ExtResource("1_asrf3")
+projectile_scene = ExtResource("2_0nc6o")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -10.0
+offset_right = 20.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5307378, 0.71314704, 0.45729315, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Cooldown" type="Timer" parent="."]
+wait_time = 0.5
+
+[node name="TargetFinder" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TargetFinder"]
+shape = SubResource("CircleShape2D_asrf3")
+
+[connection signal="timeout" from="Cooldown" to="." method="_on_cooldown_timeout"]

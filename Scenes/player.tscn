@@ -1,0 +1,61 @@
+[gd_scene load_steps=7 format=3 uid="uid://8w8sfu4dmu5t"]
+
+[ext_resource type="Script" uid="uid://ctryhp3b7a55r" path="res://Scenes/player.gd" id="1_v0iea"]
+[ext_resource type="PackedScene" uid="uid://djgn4d0pctvtb" path="res://Scenes/basic_gun.tscn" id="2_cvnsp"]
+[ext_resource type="PackedScene" uid="uid://ma65b64g1nyo" path="res://Scenes/Components/health_component.tscn" id="4_fkybt"]
+[ext_resource type="PackedScene" uid="uid://djmqnwfb6csnv" path="res://Scenes/Components/hitbox_component.tscn" id="5_x3wgy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f60y1"]
+size = Vector2(100, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fkybt"]
+size = Vector2(100, 20)
+
+[node name="Player" type="RigidBody2D" groups=["player"]]
+collision_layer = 2
+collision_mask = 4
+linear_damp = 1.0
+script = ExtResource("1_v0iea")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -10.0
+offset_right = 20.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-30, 0)
+shape = SubResource("RectangleShape2D_f60y1")
+
+[node name="ShipParts" type="Node2D" parent="."]
+
+[node name="Weapon1" type="Node2D" parent="ShipParts"]
+position = Vector2(-26, 0)
+
+[node name="BasicGun" parent="ShipParts/Weapon1" node_paths=PackedStringArray("attached_to_ship") instance=ExtResource("2_cvnsp")]
+attached_to_ship = NodePath("../../..")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+process_callback = 0
+position_smoothing_enabled = true
+
+[node name="Components" type="Node2D" parent="."]
+
+[node name="HealthComponent" parent="Components" instance=ExtResource("4_fkybt")]
+
+[node name="HitboxComponent" parent="Components" node_paths=PackedStringArray("health_component") groups=["player"] instance=ExtResource("5_x3wgy")]
+collision_layer = 8
+collision_mask = 0
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Components/HitboxComponent"]
+position = Vector2(-30, 0)
+shape = SubResource("RectangleShape2D_fkybt")
+debug_color = Color(0.8262482, 0.33989304, 0.54121023, 0.41960785)
