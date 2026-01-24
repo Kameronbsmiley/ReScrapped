@@ -1,0 +1,52 @@
+[gd_scene load_steps=7 format=3 uid="uid://cx3ufvobgo1wq"]
+
+[ext_resource type="PackedScene" uid="uid://ma65b64g1nyo" path="res://Scenes/Components/health_component.tscn" id="1_m7ntk"]
+[ext_resource type="Script" uid="uid://dpy1w70mfsrq6" path="res://Scenes/weapon_slot.gd" id="1_qjx6m"]
+[ext_resource type="PackedScene" uid="uid://djmqnwfb6csnv" path="res://Scenes/Components/hitbox_component.tscn" id="2_smwm6"]
+[ext_resource type="PackedScene" uid="uid://djgn4d0pctvtb" path="res://Scenes/basic_gun.tscn" id="3_qjx6m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pmehq"]
+size = Vector2(40, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m7ntk"]
+size = Vector2(40, 40)
+
+[node name="TestDummy" type="RigidBody2D" groups=["enemy"]]
+collision_layer = 4
+collision_mask = 6
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_pmehq")
+
+[node name="Components" type="Node2D" parent="."]
+
+[node name="HealthComponent" parent="Components" node_paths=PackedStringArray("root_node") instance=ExtResource("1_m7ntk")]
+root_node = NodePath("../..")
+
+[node name="HitboxComponent" parent="Components" node_paths=PackedStringArray("health_component") groups=["enemy"] instance=ExtResource("2_smwm6")]
+collision_layer = 64
+collision_mask = 0
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Components/HitboxComponent"]
+shape = SubResource("RectangleShape2D_m7ntk")
+
+[node name="WeaponSlot" type="Node2D" parent="." groups=["enemy", "slots"]]
+script = ExtResource("1_qjx6m")
+metadata/_custom_type_script = "uid://dpy1w70mfsrq6"
+
+[node name="BasicGun" parent="WeaponSlot" instance=ExtResource("3_qjx6m")]
+bullet_group = 1

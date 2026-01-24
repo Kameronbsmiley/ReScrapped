@@ -1,26 +1,35 @@
 extends Node2D
 
-@export var projectile_scene: PackedScene
+signal shot_fired
 
+@onready var cpu_particles_2d: CPUParticles2D = $TurretSprite/CPUParticles2D
 @onready var cooldown: Timer = $Cooldown
 @onready var target_finder: Area2D = $TargetFinder
 
+@export var projectile_scene: PackedScene
+@export var can_pickup: bool = true
 @export var bullet_group = Projectile.Group.PLAYER
-@export var attached_to_ship: RigidBody2D = null
+@export var attached_slot: WeaponSlot = null
 
 var target = null
 
+func _ready() -> void:
+	shot_fired.connect(cpu_particles_2d.restart)
+
 func _physics_process(delta: float) -> void:
-	if attached_to_ship:
-		if attached_to_ship.is_in_group('player'):
+	if attached_slot:
+		if attached_slot.is_in_group('player'):
 			target_finder.set_collision_mask_value(3, true)
 			target_finder.set_collision_mask_value(2, false)
-		elif attached_to_ship.is_in_group('enemy'):
+			bullet_group = Projectile.Group.PLAYER
+		elif attached_slot.is_in_group('enemy'):
 			target_finder.set_collision_mask_value(2, true)
 			target_finder.set_collision_mask_value(3, false)
+			bullet_group = Projectile.Group.ENEMY
 	else:
 		target_finder.set_collision_mask_value(2, false)
 		target_finder.set_collision_mask_value(3, false)
+		bullet_group = Projectile.Group.NONE
 		
 	target = get_closest_overlapping_body()
 	
@@ -33,11 +42,12 @@ func _physics_process(delta: float) -> void:
 	else:
 		cooldown.autostart = false
 	
-	
 
 func shoot_projectile():
 	if target:
+		shot_fired.emit()
 		var projectile = projectile_scene.instantiate()
+		projectile.collider_group = bullet_group
 		projectile.global_position = self.global_position
 		projectile.target_position = target.global_position
 		Globals.projectile_holder.add_child(projectile)

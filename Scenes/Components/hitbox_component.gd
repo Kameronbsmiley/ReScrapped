@@ -3,10 +3,10 @@ class_name HitboxComponent
 
 @export var health_component : HealthComponent
 
-func _ready():
-	pass
+signal damage_taken(amount: float)
+
 
 func damage(amount: float):
+	damage_taken.emit(amount)
 	if health_component:
 		health_component.damage(amount)
-	print(self, 'damage function called')

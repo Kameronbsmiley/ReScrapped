@@ -1,17 +1,32 @@
-[gd_scene load_steps=3 format=3 uid="uid://lwftlhibosnw"]
+[gd_scene load_steps=4 format=3 uid="uid://lwftlhibosnw"]
 
 [ext_resource type="PackedScene" uid="uid://cx3ufvobgo1wq" path="res://Scenes/test_dummy.tscn" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://8w8sfu4dmu5t" path="res://Scenes/player.tscn" id="2_8gbba"]
+[ext_resource type="PackedScene" uid="uid://djgn4d0pctvtb" path="res://Scenes/basic_turret.tscn" id="3_8gbba"]
 
 [node name="Main" type="Node2D"]
 
+[node name="Parallax2D" type="Parallax2D" parent="."]
+repeat_size = Vector2(1920, 1080)
+repeat_times = 4
+
+[node name="ColorRect" type="ColorRect" parent="Parallax2D"]
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 1)
+
 [node name="TestDummy" parent="." instance=ExtResource("1_bo1nx")]
-position = Vector2(81, -31)
+position = Vector2(170, -225)
 
 [node name="TestDummy2" parent="." instance=ExtResource("1_bo1nx")]
-position = Vector2(351, 15)
+position = Vector2(429, 33)
 
 [node name="Player" parent="." instance=ExtResource("2_8gbba")]
 position = Vector2(-66, 50)
 
 [node name="ProjectileHolder" type="Node" parent="." groups=["projectile_holder"]]
+
+[node name="FloatingParts" type="Node" parent="." groups=["floating_parts"]]
+
+[node name="BasicGun" parent="FloatingParts" instance=ExtResource("3_8gbba")]
+position = Vector2(-342, -180)

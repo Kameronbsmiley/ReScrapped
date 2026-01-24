@@ -9,12 +9,12 @@ func _ready():
 	health = max_health
 
 func damage(amount: float):
-	print(self, 'damage function called')
+	#print(self, 'damage function called')
 	health -= amount
-	print(health)
+	#print(health)
 	if health >= 0:
 		death()
 
 func death():
-	
-	root_node.queue_free()
+	pass
+	#root_node.queue_free()
