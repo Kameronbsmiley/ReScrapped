@@ -44,5 +44,6 @@ func on_body_entered(body: PhysicsBody2D):
 		# which the player uses when firing.
 		######################################
 		body.upgrades.append(bullet_strategy)
+		body.upgrades_changed.emit()
 		
 		queue_free()

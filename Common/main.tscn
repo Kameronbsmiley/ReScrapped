@@ -26,7 +26,7 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 color = Color(0, 0, 0, 1)
 
-[node name="PlayerShip" parent="." instance=ExtResource("1_jjgbg")]
+[node name="Player" parent="." instance=ExtResource("1_jjgbg")]
 
 [node name="ColorRect" type="ColorRect" parent="."]
 offset_left = 213.0
