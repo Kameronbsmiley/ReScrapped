@@ -1,3 +1,4 @@
+@abstract
 class_name BaseBulletStrategy
 extends Resource
 
@@ -9,7 +10,7 @@ extends Resource
 
 
 @export var texture : Texture2D
-@export var upgrade_text : String = "Speed"
+@export var upgrade_text : String
 
 
 # This is the function that we later call when firing our bullet.
@@ -19,6 +20,6 @@ extends Resource
 # 1. Editing simple variables (ex. bullet.damage += 5)
 # 2. Calling any functions defined in the node
 # 3. Attaching components or changing properties of any attached component
-func apply_upgrade(bullet: Bullet) -> bool:
+@abstract
+func apply_upgrade(bullet: Bullet) -> bool
 	# return true if this strategy spawned its own bullets
-	return false
