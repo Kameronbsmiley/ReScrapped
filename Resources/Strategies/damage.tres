@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DamageBulletStrategy" load_steps=2 format=3 uid="uid://c5jcuk3ck2h2g"]
+
+[ext_resource type="Script" uid="uid://vi5u8t6q7amy" path="res://Util/Strategies/damage_bullet_strategy.gd" id="1_ofukn"]
+
+[resource]
+script = ExtResource("1_ofukn")
+upgrade_text = "Damage"
+metadata/_custom_type_script = "uid://vi5u8t6q7amy"

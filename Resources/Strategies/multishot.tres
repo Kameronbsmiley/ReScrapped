@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="MultishotBulletStrategy" load_steps=2 format=3 uid="uid://btj3veoi2i8yq"]
+
+[ext_resource type="Script" uid="uid://ljwwtt5gnyh1" path="res://Util/Strategies/multishot_bullet_strategy.gd" id="1_85r8i"]
+
+[resource]
+script = ExtResource("1_85r8i")
+upgrade_text = "Multishot"
+metadata/_custom_type_script = "uid://ljwwtt5gnyh1"

@@ -1,0 +1,60 @@
+[gd_scene load_steps=3 format=3 uid="uid://bcvtknxro1np"]
+
+[sub_resource type="GDScript" id="GDScript_at5ip"]
+script/source = "extends Area2D
+class_name Projectile
+
+var target_position
+var direction
+var SPEED = 10
+var damage = 5
+enum Group {PLAYER, ENEMY, NONE}
+var collider_group = Group
+
+func _ready() -> void:
+	direction = (target_position - global_position).normalized()
+	match collider_group:
+		Group.PLAYER:
+			#print(collider_group)
+			self.set_collision_mask_value(7, true)
+		Group.ENEMY:
+			#print(collider_group)
+			self.set_collision_mask_value(6, true)
+		_:
+			print(\"NO GROUP APPLIED FOR: \", self)
+	
+func _physics_process(delta: float) -> void:
+	position += direction * SPEED
+
+func _on_area_entered(area: Area2D) -> void:
+	if area.has_method('damage'):
+		area.damage(self.damage)
+		self.queue_free()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_at5ip"]
+size = Vector2(5, 5)
+
+[node name="Projectile" type="Area2D"]
+collision_layer = 0
+collision_mask = 0
+script = SubResource("GDScript_at5ip")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.0
+offset_top = -4.0
+offset_right = 3.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_at5ip")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

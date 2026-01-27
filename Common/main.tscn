@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://lwftlhibosnw"]
+
+[ext_resource type="PackedScene" uid="uid://c5cju6eutw2ql" path="res://Player/player.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://di3pk3wa6fm7n" path="res://Objects/Scenes/upgrade.tscn" id="2_i206d"]
+[ext_resource type="Script" uid="uid://vi5u8t6q7amy" path="res://Util/Strategies/damage_bullet_strategy.gd" id="3_0285w"]
+[ext_resource type="Script" uid="uid://ljwwtt5gnyh1" path="res://Util/Strategies/multishot_bullet_strategy.gd" id="4_0285w"]
+
+[sub_resource type="Resource" id="Resource_h1ooc"]
+script = ExtResource("3_0285w")
+upgrade_text = "Damage"
+metadata/_custom_type_script = "uid://vi5u8t6q7amy"
+
+[sub_resource type="Resource" id="Resource_qqq7b"]
+script = ExtResource("4_0285w")
+upgrade_text = "Multishot"
+metadata/_custom_type_script = "uid://ljwwtt5gnyh1"
+
+[node name="Main" type="Node2D"]
+
+[node name="Parallax2D" type="Parallax2D" parent="."]
+repeat_size = Vector2(1920, 1080)
+repeat_times = 4
+
+[node name="ColorRect" type="ColorRect" parent="Parallax2D"]
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 1)
+
+[node name="PlayerShip" parent="." instance=ExtResource("1_jjgbg")]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = 213.0
+offset_top = -159.0
+offset_right = 253.0
+offset_bottom = -119.0
+
+[node name="Upgrade" parent="." instance=ExtResource("2_i206d")]
+position = Vector2(-71, 39)
+collision_layer = 0
+bullet_strategy = SubResource("Resource_h1ooc")
+
+[node name="Upgrade2" parent="." instance=ExtResource("2_i206d")]
+position = Vector2(84, 43)
+collision_layer = 0
+bullet_strategy = SubResource("Resource_qqq7b")

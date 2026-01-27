@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://di3pk3wa6fm7n"]
+
+[ext_resource type="Script" uid="uid://bvychgbayapn5" path="res://Objects/Scripts/upgrade.gd" id="1_r2nhc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i2njt"]
+
+[node name="Upgrade" type="Area2D" node_paths=PackedStringArray("upgrade_label", "sprite")]
+script = ExtResource("1_r2nhc")
+upgrade_label = NodePath("Label")
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="Label" type="Label" parent="."]
+offset_left = -19.0
+offset_top = 21.0
+offset_right = 21.0
+offset_bottom = 44.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_i2njt")

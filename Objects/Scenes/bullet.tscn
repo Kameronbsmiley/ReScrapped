@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://ca67lw2njm73p"]
+
+[ext_resource type="Script" uid="uid://xlsdq3swgtxl" path="res://Objects/Scripts/bullet.gd" id="1_vonqt"]
+[ext_resource type="Script" uid="uid://bj817m5xydtmy" path="res://Util/Components/hurtbox.gd" id="2_idewf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vonqt"]
+
+[node name="Bullet" type="CharacterBody2D" node_paths=PackedStringArray("hurtbox")]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_vonqt")
+hurtbox = NodePath("Hurtbox")
+speed = 500.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_vonqt")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+script = ExtResource("2_idewf")
+metadata/_custom_type_script = "uid://bj817m5xydtmy"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_vonqt")

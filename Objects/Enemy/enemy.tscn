@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://d25nqt0ri2h12"]
+
+[ext_resource type="Script" uid="uid://deturykg8lwvw" path="res://Objects/Enemy/Scripts/enemy.gd" id="1_6h4x6"]
+[ext_resource type="Script" uid="uid://do7vto10loalq" path="res://Util/Components/hitbox.gd" id="2_mpms8"]
+[ext_resource type="Script" uid="uid://bcgh356loo8ra" path="res://Util/Components/health.gd" id="3_0o1ru"]
+[ext_resource type="Script" uid="uid://dowithugpp57t" path="res://Objects/Enemy/Scripts/enemy_state_machine.gd" id="4_vvbri"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g5hbb"]
+
+[node name="Enemy" type="CharacterBody2D"]
+script = ExtResource("1_6h4x6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_g5hbb")
+
+[node name="Hitbox" type="Area2D" parent="."]
+script = ExtResource("2_mpms8")
+metadata/_custom_type_script = "uid://do7vto10loalq"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("RectangleShape2D_g5hbb")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3_0o1ru")
+metadata/_custom_type_script = "uid://bcgh356loo8ra"
+
+[node name="EnemyStateMachine" type="Node" parent="."]
+script = ExtResource("4_vvbri")
+metadata/_custom_type_script = "uid://dowithugpp57t"

@@ -1,0 +1,49 @@
+[gd_scene load_steps=9 format=3 uid="uid://c5cju6eutw2ql"]
+
+[ext_resource type="Script" uid="uid://bud54140dcxlq" path="res://Player/Scripts/player.gd" id="1_xpcdj"]
+[ext_resource type="Script" uid="uid://0h5wwnajmoxk" path="res://Player/Scripts/player_camera.gd" id="3_btcbx"]
+[ext_resource type="Script" uid="uid://c38c2ys6q0ho5" path="res://Player/Scripts/player_weapon.gd" id="4_gwnis"]
+[ext_resource type="Script" uid="uid://j7n5oyhg6on5" path="res://Player/Scripts/player_movement.gd" id="4_k53q1"]
+[ext_resource type="Script" uid="uid://ukjax4hnvfh7" path="res://Player/debug_ui.gd" id="5_k53q1"]
+
+[sub_resource type="Gradient" id="Gradient_jaqpm"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qwh7l"]
+gradient = SubResource("Gradient_jaqpm")
+width = 32
+height = 32
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dh86h"]
+size = Vector2(32, 32)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+script = ExtResource("1_xpcdj")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("GradientTexture2D_qwh7l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_dh86h")
+
+[node name="PlayerWeapon" type="Node2D" parent="." node_paths=PackedStringArray("firing_position")]
+unique_name_in_owner = true
+script = ExtResource("4_gwnis")
+firing_position = NodePath("../AimPosition")
+metadata/_custom_type_script = "uid://c38c2ys6q0ho5"
+
+[node name="PlayerCamera" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
+unique_name_in_owner = true
+script = ExtResource("3_btcbx")
+target = NodePath("..")
+metadata/_custom_type_script = "uid://0h5wwnajmoxk"
+
+[node name="PlayerMovement" type="Node" parent="."]
+script = ExtResource("4_k53q1")
+metadata/_custom_type_script = "uid://j7n5oyhg6on5"
+
+[node name="AimPosition" type="Marker2D" parent="."]
+
+[node name="DebugUi" type="CanvasLayer" parent="."]
+script = ExtResource("5_k53q1")
